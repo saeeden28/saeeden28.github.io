@@ -246,7 +246,7 @@ function readers(){return S.members.filter(function(x){return x.read})}
 // 내 기록과 함께 오늘 읽은 명단도 바로 맞춰 줍니다.
 function mark(id,day,on){
   var m=S.mine;if(!m||m.id!==id||has(m,day)===on)return;
-  m.done=put(m.done,day,on);delete dayCache[day];
+  m.done=put(m.done,day,on);delete dayCache[day];keep();
   if(day===S.day)S.members.forEach(function(x){if(x.name===m.name)x.read=on});
 }
 function toggle(day){
